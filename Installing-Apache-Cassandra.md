@@ -3,8 +3,8 @@
 + Add Cassandra repository to `/etc/apt/sources.list`
 <pre>
 # Apache Cassandra
-deb http://www.apache.org/dist/cassandra/debian 20x main
-deb-src http://www.apache.org/dist/cassandra/debian 20x main
+deb http://www.apache.org/dist/cassandra/debian 32x main
+deb-src http://www.apache.org/dist/cassandra/debian 32x main
 </pre>
 + Add keys to the repository and update registry (as root):
 ```bash
