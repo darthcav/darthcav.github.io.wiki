@@ -1,20 +1,25 @@
+## Introduction
+
+Many Java applications work more efficiently taking advantage of the capabilities of the Oracle Linux distribution. Some Linux distributions like Debian do not support **RPM** packages. Fortunately, Debian provides an utility to convert the RPM package to a `.deb` package.
+
+What follows is extracted from: [JavaPackage](https://wiki.debian.org/JavaPackage).
+
 ## Dependencies
 
-+ Install the package `jpackage`
-+ Download manually the JDK from Oracle. The license agreement needs to be accepted before the download. There are some scripts to download that automatically, but Oracle keeps changing the cookie name, thus the scripts become obsolete very quickly. Make sure that you download the file `*.tar.gz` for the correct system architecture.
-+ Install dependencies
-```bash
-$ apt-get install libxslt1.1 libpango1.0-0 libxxf86vm1 \
-  libavcodec53 libavformat53 libgtk2.0-0 \
-  libxtst6 libgl1-mesa-glx  
+First of all you need to add the `contrib` component to: `/etc/apt/sources.list`. 
+
++ Install as **root** the packages:
+```console
+# aptitude install libgl1-mesa-glx libxslt1.1 libxtst6 libxxf86vm1 java-package
 ```
++ [Download the desired Java JDK/JRE binary distribution](http://www.oracle.com/technetwork/java/javase/downloads). Choose the `*.tar.gz` archives or self-extracting archives for the correct system architecture, do not choose the RPM.  The license agreement needs to be accepted before the download. There are some scripts to download that automatically, but Oracle keeps changing the cookie name, thus the scripts become obsolete very quickly.
 + Execute as non-root user the following command:
-```bash
-$ fakeroot make-jpkg jdk-7u51-linux-x64.tar.gz
+```console
+$ fakeroot make-jpkg jdk-8u66-linux-x64.tar.gz
 ```
 + Install the newly created package as root:
-```bash
-$ dpkg -i oracle-j2sdk1.7_1.7.0+update51_amd64.deb
+```console
+# dpkg -i oracle-java8-jdk_8u66_amd64.deb
 ```
 + Update Java version with the commands
 ```bash
