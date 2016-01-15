@@ -8,8 +8,8 @@ deb-src http://www.apache.org/dist/cassandra/debian 32x main
 </pre>
 + Add keys to the repository and update registry (as root):
 ```bash
-$ gpg --keyserver pgp.mit.edu --recv-keys 4BD736A82B5C1B00
-$ gpg --export --armor 4BD736A82B5C1B00 | apt-key add -
+$ gpg --keyserver pgp.mit.edu --recv-keys 749D6EEC0353B12C
+$ gpg --export --armor 749D6EEC0353B12C | apt-key add -
 $ apt-get update
 $ apt-get upgrade
 ```
