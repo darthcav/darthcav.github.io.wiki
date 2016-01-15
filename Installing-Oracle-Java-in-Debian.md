@@ -2,7 +2,7 @@
 
 Many Java applications work more efficiently taking advantage of the capabilities of the Oracle Linux distribution. Some Linux distributions like Debian do not support **RPM** packages. Fortunately, Debian provides an utility to convert the RPM package to a `.deb` package.
 
-What follows is extracted from: [JavaPackage](https://wiki.debian.org/JavaPackage).
+What follows is partially extracted from: [JavaPackage](https://wiki.debian.org/JavaPackage).
 
 ## Dependencies
 
@@ -21,8 +21,18 @@ $ fakeroot make-jpkg jdk-8u66-linux-x64.tar.gz
 ```console
 # dpkg -i oracle-java8-jdk_8u66_amd64.deb
 ```
-+ Update Java version with the commands
-```bash
-$ update-alternatives --config java
-$ update-alternatives --config javac
+
+The appropriate java binary will automatically be in the `PATH` by the `/usr/bin/java` alternative symlink. You can test your running Java version with the command:
+```console
+$ java -version
+```
+
+If that does not work, you can use the update alternatives commands:
+```console
+# update-alternatives --auto java
+```
+or:
+```console
+# update-alternatives --config java
+# update-alternatives --config javac
 ```
