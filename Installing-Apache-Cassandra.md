@@ -1,34 +1,52 @@
+## Introduction
+
+This document shows a short introduction on how to install Apache Cassandra into a Debian system. These instructions refer to **version 3.2** of [Apache Cassandra](http://cassandra.apache.org/). Other versions may differ from this one.
+
 ## Dependencies
 
-+ Add Cassandra repository to `/etc/apt/sources.list`
-<pre>
-# Apache Cassandra
-deb http://www.apache.org/dist/cassandra/debian 32x main
-deb-src http://www.apache.org/dist/cassandra/debian 32x main
-</pre>
-+ Add keys to the repository and update registry (as root):
-```bash
-$ gpg --keyserver pgp.mit.edu --recv-keys 749D6EEC0353B12C
-$ gpg --export --armor 749D6EEC0353B12C | apt-key add -
-$ apt-get update
-$ apt-get upgrade
-```
-+ Install Cassandra:
-```bash
-$ apt-get install cassandra
-```
++ Add Cassandra repository to `/etc/apt/sources.list`:
+
+    ```bash
+    # Apache Cassandra
+    deb http://www.apache.org/dist/cassandra/debian 32x main
+    deb-src http://www.apache.org/dist/cassandra/debian 32x main
+    ```
+
++ Add the corresponding sign keys to the APT repository and update registry (as **root**):
+
+    ```console
+    # gpg --keyserver pgp.mit.edu --recv-keys 749D6EEC0353B12C
+    # gpg --export --armor 749D6EEC0353B12C | apt-key add -
+    # aptitude update
+    # aptitude upgrade
+    ```
+
++ Install Cassandra as **root**:
+
+    ```console
+    # aptitude install cassandra
+    ```
+
 + Start the service, if it is not running:
+
+    ```console
+    $ service cassandra start
+    ```
+
+With the instructions above, you enable only access to the database
+from the `localhost`. To enable remote access, edit the file
+`/etc/cassandra/cassandra.yaml` and change the variable:
+
 ```bash
-$ service cassandra start
-```
-+ To enable remote access, edit the file `/etc/cassandra/` and modify the
-  variable:
-<pre>
 rpc_address: localhost
-</pre>
-setting it to the IP address of the server or to 0.0.0.0, to listen to all interfaces.
+```
 
-### Tuning-up Cassandra
+to the IP address of the server or to `0.0.0.0`, to listen to all
+network interfaces.
 
-+ [Cassandra Documentation](http://www.datastax.com/documentation/cassandra/2.0/)
-+ [Cassandra Performance Tuning and Monitoring](http://jonathanhui.com/cassandra-performance-tuning-and-monitoring)
+## Tuning-up your Cassandra server
+
+In the following URLs you can find additional information on how to
+tune up your server:
+
++ [Apache Cassandra™ 3.0.1](http://docs.datastax.com/en/cassandra/3.0/cassandra/cassandraAbout.html)
