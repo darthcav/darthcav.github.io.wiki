@@ -35,14 +35,15 @@ This document shows a short introduction on how to install Apache Cassandra into
 
 With the instructions above, you enable only access to the database
 from the `localhost`. To enable remote access, edit the file
-`/etc/cassandra/cassandra.yaml` and change the variable:
+`/etc/cassandra/cassandra.yaml` and change the variables `rpc_address`
+and `broadcast_rpc_address` to the values:
 
 ```bash
-rpc_address: localhost
+rpc_address: 0.0.0.0
+broadcast_rpc_address: 192.168.1.120
 ```
 
-to the IP address of the server or to `0.0.0.0`, to listen to all
-network interfaces.
+where `broadcast_rpc_address` is the IP address of the Cassandra server.
 
 ## Tuning-up your Cassandra server
 
