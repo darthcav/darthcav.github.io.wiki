@@ -7,11 +7,11 @@ deb http://bigtop-repos.s3.amazonaws.com/releases/1.0.0/debian/8/x86_64	bigtop c
 # apt-cache search hadoop
 
 ```bash
-apt-get install hadoop hadoop-client hadoop-conf-pseudo hadoop-doc hadoop-hdfs\* hadoop-yarn\*
+apt-get install hadoop hadoop-client hadoop-conf-pseudo hadoop-doc hadoop-hdfs\* hadoop-mapred\*
 ```
 
-```bash
-# /etc/init.d/hadoop-hdfs-namenode init
+```console
+# hdfs namenode -format
 ```
 for i in hadoop-hdfs-namenode hadoop-hdfs-datanode ; do sudo service $i start ; done
 
