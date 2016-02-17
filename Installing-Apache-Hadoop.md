@@ -28,12 +28,18 @@ for i in hadoop-hdfs-namenode hadoop-hdfs-datanode ; do sudo service $i start ; 
 
         sudo /usr/lib/hadoop/libexec/init-hdfs.sh
 
-    Start the YARN daemons:
+Start the YARN daemons:
 
-    sudo service hadoop-yarn-resourcemanager start;sudo service hadoop-yarn-nodemanager start
+````bash
+# service hadoop-yarn-resourcemanager start;
+# service hadoop-yarn-nodemanager start
+```
+Examples:
 
-hadoop fs -ls -R /
-sudo -u hdfs hadoop jar /usr/lib/hadoop-mapreduce/hadoop-mapreduce-examples.jar pi 10 1000
+```bash
+# hadoop fs -ls -R /
+# sudo -u hdfs hadoop jar /usr/lib/hadoop-mapreduce/hadoop-mapreduce-examples.jar pi 10 1000
+```
 
 
 ***
