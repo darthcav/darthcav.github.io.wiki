@@ -6,7 +6,7 @@ deb http://bigtop-repos.s3.amazonaws.com/releases/1.0.0/debian/8/x86_64	bigtop c
 
 # apt-cache search hadoop
 
-```bash
+```console
 apt-get install hadoop hadoop-client hadoop-conf-pseudo hadoop-doc hadoop-hdfs\* hadoop-mapred\*
 ```
 
@@ -39,7 +39,7 @@ Start the YARN daemons:
 ```
 Examples:
 
-```bash
+```console
 # hadoop fs -ls -R /
 # sudo -u hdfs hadoop jar /usr/lib/hadoop-mapreduce/hadoop-mapreduce-examples.jar pi 10 1000
 ```
@@ -47,12 +47,7 @@ Examples:
 
 ***
 
-NO for i in hadoop-hdfs-datanode hadoop-hdfs-jornalnode hadoop-hdfs-namenode hadoop-hdfs-secondarynamenode hadoop-hdfs-zkfc ; do sudo service $i start ; done
 
-NO for x in `cd /etc/init.d ; ls hadoop-*` ; do sudo service $x stop ; done
-
-sudo rm -rf /var/log/*hadoop*/*
-
-```
-
+```console
+# sudo rm -rf /var/log/*hadoop*/*
 ```
