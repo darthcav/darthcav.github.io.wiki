@@ -7,13 +7,12 @@ deb http://bigtop-repos.s3.amazonaws.com/releases/1.0.0/debian/8/x86_64	bigtop c
 # apt-cache search hadoop
 
 ```bash
-apt-get install hadoop hadoop-doc hadoop-c\* hadoop-hdfs\* hadoop-yarn\*
+apt-get install hadoop hadoop-client hadoop-conf-pseudo hadoop-doc hadoop-hdfs\* hadoop-yarn\*
 ```
 
-# apt-get install hadoop\* flume-* mahout\* oozie\* (NO!)
-
-$ sudo /etc/init.d/hadoop-hdfs-namenode init
-
+```bash
+# /etc/init.d/hadoop-hdfs-namenode init
+```
 for i in hadoop-hdfs-namenode hadoop-hdfs-datanode ; do sudo service $i start ; done
 
  Create a sub-directory structure in HDFS:
