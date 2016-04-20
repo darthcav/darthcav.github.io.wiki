@@ -9,9 +9,9 @@ What follows is partially extracted from: [JavaPackage](https://wiki.debian.org/
 First of all you need to add the `contrib` component to: `/etc/apt/sources.list`. 
 
 + Install as **root** the packages:
-  ```console
-  # aptitude install libgl1-mesa-glx libxslt1.1 libxtst6 libxxf86vm1 java-package
-  ```
+    ```console
+    # aptitude install libgl1-mesa-glx libxslt1.1 libxtst6 libxxf86vm1 java-package
+    ```
 + [Download the desired Java JDK/JRE binary distribution](http://www.oracle.com/technetwork/java/javase/downloads). Choose the `*.tar.gz` archives or self-extracting archives for the correct system architecture, do not choose the RPM.  The license agreement needs to be accepted before the download. There are some scripts to download that automatically, but Oracle keeps changing the cookie name, thus the scripts become obsolete very quickly.
 + Execute as non-root user the following command:
 ```console
