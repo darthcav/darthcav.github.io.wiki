@@ -9,6 +9,7 @@ What follows is partially extracted from: [JavaPackage](https://wiki.debian.org/
 First of all you need to add the `contrib` component to: `/etc/apt/sources.list`. 
 
 + Install as **root** the packages:
+
     ```console
     # aptitude install libgl1-mesa-glx libxslt1.1 libxtst6 libxxf86vm1 java-package
     ```
