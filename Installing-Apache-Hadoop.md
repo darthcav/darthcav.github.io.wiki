@@ -51,3 +51,7 @@ Examples:
 ```console
 # sudo rm -rf /var/log/*hadoop*/*
 ```
+```console
+http://spark:8088/cluster
+http://spark:8080/
+```
