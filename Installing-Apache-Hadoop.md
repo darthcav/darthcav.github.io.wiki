@@ -11,7 +11,7 @@ apt-get install hadoop hadoop-client hadoop-conf-pseudo hadoop-doc hadoop-hdfs\*
 ```
 
 ```console
-# hdfs namenode -format
+sudo su hdfs -c "hadoop namenode -format"
 ```
 for i in hadoop-hdfs-namenode hadoop-hdfs-datanode ; do sudo service $i start ; done
 
