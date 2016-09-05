@@ -55,3 +55,12 @@ Examples:
 http://spark:8088/cluster
 http://spark:8080/
 ```
+
+
+```console
+sudo usermod -a -G hadoop webcc
+sudo usermod -a -G supergroup webcc
+sudo -u hdfs hadoop fs -mkdir -p /user/webcc
+sudo -u hdfs hadoop fs -chown -R webcc:hadoop /user/webcc
+hadoop fs -ls -R /user/webcc/data
+```
